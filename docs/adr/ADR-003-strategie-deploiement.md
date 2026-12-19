@@ -1,4 +1,4 @@
-# ADR-002 : Stratégie de déploiement
+# ADR-003 : Stratégie de déploiement
 
 - **Statut :** Accepté
 - **Date :** 18/12/2026
@@ -59,9 +59,15 @@ L'application est hébergée sur un service Cloud.
 
 La stratégie retenue consiste à utiliser Docker pour conteneuriser l'application FastAPI.
 
-L'application pourra ainsi être exécutée dans un environnement isolé contenant Python, les bibliothèques nécessaires et les fichiers du modèle.
+L'application est intégrée dans une image Docker contenant :
+- L'environnement Python.
+- Les dépendances nécessaires.
+- Le code de l'API.
+- Les artefacts du modèle de Machine Learning.
 
-Cette approche permettra de faciliter la reproductibilité et de préparer un futur déploiement sur une infrastructure On-premise ou Cloud.
+Cette approche permet d'exécuter l'application dans un environnement isolé et reproductible.
+
+L'image Docker a été construite et le conteneur a été lancé dans le cadre du projet.
 
 ## 4. Conséquences
 
@@ -75,9 +81,13 @@ Cette approche permettra de faciliter la reproductibilité et de préparer un fu
 - Création et maintenance d'un Dockerfile.
 - Gestion des dépendances.
 - Gestion des fichiers nécessaires au modèle.
+- Maintenance et mise à jour de l'image Docker.
 
 ## 5. Évolutions possibles
 
-Une évolution vers un déploiement On-premise ou Cloud pourra être envisagée selon les besoins futurs.
+Les évolutions suivantes pourront être mises en place :
 
-Une intégration dans une chaîne CI/CD pourra également automatiser les tests, la construction de l'image Docker et le déploiement.
+- Intégrer une chaîne CI/CD avec GitHub Actions pour automatiser les tests.
+- Automatiser la construction de l'image Docker.
+- Publier l'image dans GitHub Container Registry (GHCR).
+- Étudier un futur déploiement On-premise ou Cloud selon les besoins du projet.
