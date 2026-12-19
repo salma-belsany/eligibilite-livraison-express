@@ -1,4 +1,4 @@
-# ADR-001 : Choix de la plateforme
+# ADR-002 : Choix de la plateforme
 
 - **Statut :** Accepté
 - **Date :** 18/12/2026
@@ -14,12 +14,13 @@ L'application utilise :
 - MLflow pour le suivi des expériences.
 - FastAPI pour exposer le modèle sous forme d'API REST.
 - Joblib pour sauvegarder et charger le modèle.
+- Docker pour conteneuriser l'application.
 
-Il est nécessaire de choisir une plateforme permettant de développer, tester et éventuellement déployer l'application.
+Il est nécessaire de choisir une plateforme permettant de développer, tester et exécuter l'application, tout en facilitant un éventuel déploiement futur.
 
 ## 2. Options étudiées
 
-Trois possibilités ont été envisagées :
+Trois possibilités ont été envisagées.
 
 ### Option 1 : Plateforme locale
 
@@ -68,9 +69,11 @@ Hébergement de l'application sur une plateforme telle qu'AWS, Azure ou Google C
 
 La plateforme locale est retenue pour la phase actuelle du projet.
 
-Ce choix permet de développer et tester l'application dans un environnement maîtrisé, sans nécessiter d'infrastructure supplémentaire.
+L'application est développée et testée localement avec Python, FastAPI et Uvicorn.
 
-L'application est exécutée localement avec Uvicorn et FastAPI.
+Docker est utilisé pour conteneuriser l'application afin de garantir un environnement d'exécution reproductible et de faciliter son déploiement sur d'autres environnements.
+
+Cette approche permet de limiter les coûts tout en préparant une éventuelle migration vers une infrastructure On-premise ou Cloud.
 
 ## 4. Conséquences
 
@@ -78,13 +81,14 @@ L'application est exécutée localement avec Uvicorn et FastAPI.
 - Développement simplifié.
 - Tests rapides.
 - Maîtrise des dépendances.
-- Aucun coût d'hébergement.
+- Aucun coût d'hébergement pour la phase locale.
+- Environnement reproductible grâce à Docker.
 
 **Limites :**
-- Disponibilité limitée à l'environnement local.
-- Absence de déploiement accessible aux utilisateurs externes.
+- Disponibilité limitée à l'environnement d'exécution.
+- Pas de mise à disposition permanente auprès des utilisateurs externes.
 - Mise à l'échelle non prévue à ce stade.
 
 ## 5. Évolutions possibles
 
-Un déploiement On-premise ou Cloud pourra être étudié dans une prochaine version selon les besoins du projet, les contraintes de sécurité et les ressources disponibles.
+Un déploiement On-premise ou Cloud pourra être étudié dans une prochaine version selon les besoins du projet, les contraintes de sécurité, les ressources disponibles et le budget.
