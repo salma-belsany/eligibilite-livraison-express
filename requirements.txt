@@ -2,8 +2,7 @@ fastapi
 uvicorn[standard]
 pydantic
 pandas
-scikit-learn
-joblib
+scikit-learn==1.9.1joblib
 mlflow
 pytest
 httpx
